@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AFFU General Store</title>
+
+<style>
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eff6ff;
+    color: #17365d;
+}
+
+/* HEADER */
+header {
+    background: #003b80;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 38px;
+    letter-spacing: 3px;
+}
+
+header p {
+    margin-top: 10px;
+}
+
+/* NAVIGATION */
+nav {
+    background: #0756a5;
+    padding: 18px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffdf55;
+}
+
+/* HOME BANNER */
+.hero {
+    background: linear-gradient(135deg, #0066cc, #70c6ff);
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.hero a {
+    display: inline-block;
+    background: white;
+    color: #0756a5;
+    padding: 14px 30px;
+    text-decoration: none;
+    border-radius: 30px;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+/* SEARCH */
+.search {
+    text-align: center;
+    padding: 30px;
+}
+
+.search input {
+    width: 80%;
+    max-width: 500px;
+    padding: 15px;
+    border: 2px solid #0756a5;
+    border-radius: 30px;
+    font-size: 16px;
+}
+
+/* CATEGORIES */
+.categories {
+    padding: 40px 5%;
+    text-align: center;
+}
+
+.categories h2 {
+    color: #0756a5;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.category-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 20px;
+}
+
+.category {
+    background: white;
+    padding: 25px 10px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #00000015;
+}
+
+.category span {
+    font-size: 45px;
+}
+
+.category h3 {
+    margin-top: 12px;
+    color: #0756a5;
+}
+
+/* PRODUCTS */
+.products {
+    padding: 40px 5%;
+    text-align: center;
+}
+
+.products h2 {
+    color: #0756a5;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+}
+
+.product {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px #00000018;
+    transition: 0.4s;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px #0756a544;
+}
+
+.product .emoji {
+    font-size: 65px;
+}
+
+.product h3 {
+    color: #0756a5;
+    margin: 15px 0;
+}
+
+.product p {
+    margin: 10px;
+}
+
+.price {
+    color: #0077cc;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.product a {
+    display: inline-block;
+    background: #0756a5;
+    color: white;
+    padding: 12px 22px;
+    text-decoration: none;
+    border-radius: 25px;
+    margin-top: 12px;
+}
+
+.product a:hover {
+    background: #70c6ff;
+    color: #003b80;
+}
+
+/* OFFER */
+.offer {
+    background: linear-gradient(120deg, #003b80, #0878cc);
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.offer h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.offer p {
+    line-height: 1.8;
+}
+
+/* ABOUT */
+.about {
+    background: #d5eaff;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.about h2 {
+    color: #0756a5;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* CONTACT */
+.contact {
+    background: white;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.contact h2 {
+    color: #0756a5;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    font-size: 18px;
+    margin: 15px;
+}
+
+.contact a {
+    color: #0756a5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    background: #003b80;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer p {
+    margin: 10px;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px) {
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .hero h2 {
+        font-size: 29px;
+    }
+
+    .products {
+        padding: 25px 15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>💙 AFFU GENERAL STORE</h1>
+    <p>Everything You Need, All in One Place!</p>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- HOME -->
+<section class="hero" id="home">
+
+    <h2>Welcome to AFFU Store!</h2>
+
+    <p>
+        Your Favourite Shopping Destination.<br>
+        Quality Products at Affordable Prices!
+    </p>
+
+    <a href="#products">SHOP NOW</a>
+
+</section>
+
+<!-- SEARCH -->
+<div class="search">
+    <input type="text"
+    placeholder="🔍 Search Your Favourite Products">
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+
+    <h2>Our Categories</h2>
+
+    <div class="category-box">
+
+        <div class="category">
+            <span>🍎</span>
+            <h3>Fruits</h3>
+        </div>
+
+        <div class="category">
+            <span>🥦</span>
+            <h3>Vegetables</h3>
+        </div>
+
+        <div class="category">
+            <span>🍫</span>
+            <h3>Chocolates</h3>
+        </div>
+
+        <div class="category">
+            <span>🍪</span>
+            <h3>Snacks</h3>
+        </div>
+
+        <div class="category">
+            <span>📚</span>
+            <h3>Stationery</h3>
+        </div>
+
+        <div class="category">
+            <span>🧼</span>
+            <h3>Household</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+
+    <h2>🛍️ Our Products</h2>
+
+    <div class="product-container">
+
+        <div class="product">
+            <div class="emoji">🍚</div>
+            <h3>Rice Bag</h3>
+            <p>Premium Quality Rice</p>
+            <p class="price">₹650</p>
+            <a href="#contact">Buy Now</a>
+        </div>
+
+        <div class="product">
+            <div class="emoji">🍎</div>
+            <h3>Fresh Apple</h3>
+            <p>Fresh and Healthy Fruits</p>
+            <p class="price">₹120</p>
+            <a href="#contact">Buy Now</a>
+        </div>
+
+        <div class="product">
+            <div class="emoji">🥦</div>
+            <h3>Vegetables</h3>
+            <p>Fresh Green Vegetables</p>
+            <p class="price">₹60</p>
+            <a href="#contact">Buy Now</a>
+        </div>
+
+        <div class="product">
+            <div class="emoji">🍫</div>
+            <h3>Chocolate</h3>
+            <p>Delicious Chocolate</p>
+            <p class="price">₹50</p>
+            <a href="#contact">Buy Now</a>
+        </div>
+
+        <div class="product">
+            <div class="emoji">🍪</div>
+            <h3>Biscuits</h3>
+            <p>Crispy and Tasty</p>
+            <p class="price">₹25</p>
+            <a href="#contact">Buy Now</a>
+        </div>
+
+        <div class="product">
+            <div class="emoji">🥛</div>
+            <h3>Fresh Milk</h3>
+            <p>Fresh Daily Milk</p>
+            <p class="price">₹30</p>
+            <a href="#contact">Buy Now</a>
+        </div>
+
+        <div class="product">
+            <div class="emoji">🍦</div>
+            <h3>Ice Cream</h3>
+            <p>Delicious Ice Cream</p>
+            <p class="price">₹40</p>
+            <a href="#contact">Buy Now</a>
+        </div>
+
+        <div class="product">
+            <div class="emoji">🧃</div>
+            <h3>Fruit Juice</h3>
+            <p>Refreshing Juice</p>
+            <p class="price">₹35</p>
+            <a href="#contact">Buy Now</a>
+        </div>
+
+        <div class="product">
+            <div class="emoji">🧼</div>
+            <h3>Bath Soap</h3>
+            <p>Daily Household Essential</p>
+            <p class="price">₹40</p>
+            <a href="#contact">Buy Now</a>
+        </div>
+
+        <div class="product">
+            <div class="emoji">📒</div>
+            <h3>Notebook</h3>
+            <p>School Stationery</p>
+            <p class="price">₹45</p>
+            <a href="#contact">Buy Now</a>
+        </div>
+
+        <div class="product">
+            <div class="emoji">🫗</div>
+            <h3>Cooking Oil</h3>
+            <p>Quality Cooking Oil</p>
+            <p class="price">₹150</p>
+            <a href="#contact">Buy Now</a>
+        </div>
+
+        <div class="product">
+            <div class="emoji">🧴</div>
+            <h3>Shampoo</h3>
+            <p>Daily Hair Care</p>
+            <p class="price">₹90</p>
+            <a href="#contact">Buy Now</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OFFER -->
+<section class="offer">
+
+    <h2>🎉 Welcome to AFFU Store!</h2>
+
+    <p>
+        Shop Your Daily Essentials in One Place.<br>
+        Quality Shopping, Happy Shopping!
+    </p>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <h2>About AFFU General Store</h2>
+
+    <p>
+        AFFU General Store is your one-stop shopping destination.
+        We offer groceries, fruits, vegetables, chocolates,
+        snacks, ice creams, stationery and household products.
+        Our aim is to provide quality products at affordable prices.
+        Customer satisfaction is our priority.
+        Thank you for choosing AFFU General Store!
+    </p>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <h2>📞 Contact Us</h2>
+
+    <p>Phone Number: 
+        <a href="tel:7904139975">7904139975</a>
+    </p>
+
+    <p>Email: affustore@gmail.com</p>
+
+    <p>Location: Tamil Nadu, India</p>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>💙 AFFU GENERAL STORE</h2>
+
+    <p>Your Happiness, Our Priority!</p>
+
+    <p>Happy Shopping 🛍️</p>
+
+    <p>Contact: 7904139975</p>
+
+    <p>© 2026 AFFU General Store. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>
